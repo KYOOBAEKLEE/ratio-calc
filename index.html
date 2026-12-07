@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비율 계산기 · 비례식 x 구하기, 비율 약분, 비율대로 나누기</title>
+<meta name="description" content="비례식 A:B = C:x의 빈칸을 구하고, 소수 비율을 가장 간단한 정수비로 줄이고, 금액을 3:2:1처럼 비율대로 원 단위까지 나누는 무료 비율 계산기입니다. 합계가 1원도 어긋나지 않게 나눕니다.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/ratio-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="비율 계산기 — 비례식 빈칸 구하기·약분·비율 배분">
+<meta property="og:description" content="3:4 = 9:x 같은 비례식, 1.5:2.25를 2:3으로 약분, 120만원을 3:2:1로 나누기를 한 페이지에서.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/ratio-calc/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  h3 { font-size:1rem; margin:16px 0 4px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input, select { width:100%; font-size:1.1rem; padding:9px; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; min-width:0; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td, th { padding:8px 4px; border-bottom:1px solid #eaeef2; text-align:left; }
+  td:last-child, th:last-child { text-align:right; font-weight:600; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .sub { color:#59636e; font-size:.9rem; }
+  .scroll { max-height:340px; overflow:auto; }
+  .src { background:#fff8e1; border:1px solid #f0d58c; border-radius:12px; padding:12px 16px; font-size:.9rem; }
+  .pr { display:flex; align-items:center; gap:6px; } .pr input { text-align:center; } .pr span { font-weight:700; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9707890119479925" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9707890119479925" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<h1>비율 계산기 (비례식·약분·비율 배분)</h1>
+<p class="sub">세 가지를 한 페이지에서 합니다. ① 비례식 A:B = C:D에서 모르는 칸 하나 구하기 ② 소수나 큰 수 비율을 가장 간단한 정수비로 줄이기 ③ 금액이나 수량을 정한 비율대로 나누기(합계가 1원도 어긋나지 않게).</p>
+
+<section class="card" aria-label="비례식 빈칸 구하기">
+  <h2 style="margin-top:0">1. 비례식 빈칸 구하기</h2>
+  <p class="sub" style="margin:0">네 칸 중 모르는 칸 <b>하나만 비워 두세요</b>. 화면 크기, 레시피 분량, 지도 축척에 그대로 쓸 수 있습니다.</p>
+  <div class="pr" style="margin-top:12px">
+    <input id="a" type="number" step="any" value="3" inputmode="decimal" aria-label="A"><span>:</span>
+    <input id="b" type="number" step="any" value="4" inputmode="decimal" aria-label="B"><span>=</span>
+    <input id="c" type="number" step="any" value="9" inputmode="decimal" aria-label="C"><span>:</span>
+    <input id="d" type="number" step="any" value="" inputmode="decimal" aria-label="D" placeholder="?">
+  </div>
+  <table id="out1"></table>
+</section>
+
+<section class="card" aria-label="비율 약분">
+  <h2 style="margin-top:0">2. 가장 간단한 정수비로 줄이기</h2>
+  <label for="r2">비율 (쌍점 : 이나 쉼표로 구분, 셋 이상도 됨)</label>
+  <input id="r2" type="text" value="1.5 : 2.25 : 3" inputmode="decimal">
+  <table id="out2"></table>
+</section>
+
+<section class="card" aria-label="비율대로 나누기">
+  <h2 style="margin-top:0">3. 비율대로 나누기 (배분)</h2>
+  <div class="row">
+    <div><label for="t3">나눌 총액·총량</label><input id="t3" type="number" min="0" step="1000" value="1000000" inputmode="decimal"></div>
+    <div><label for="u3">나누는 단위</label><select id="u3"><option value="1">1원(1개) 단위</option><option value="10">10원 단위</option><option value="100">100원 단위</option><option value="1000">1,000원 단위</option></select></div>
+  </div>
+  <label for="r3">비율</label>
+  <input id="r3" type="text" value="3 : 2 : 1" inputmode="decimal">
+  <table id="out3"></table>
+</section>
+
+<article>
+<h2>비례식 푸는 법: 외항의 곱 = 내항의 곱</h2>
+<p>A:B = C:D에서 바깥쪽 두 수(A, D)를 외항, 안쪽 두 수(B, C)를 내항이라고 합니다. 비례식이 성립하면 <b>A × D = B × C</b>입니다. 그래서 모르는 칸이 D라면 D = B × C ÷ A로 구합니다. 예를 들어 3:4 = 9:x이면 3 × x = 4 × 9 = 36이므로 <b>x = 12</b>입니다. 위 계산기는 어느 칸을 비워도 같은 원리로 풀고, 어떤 곱을 어떤 수로 나눴는지 풀이 줄을 함께 보여줍니다.</p>
+
+<h2>생활 속 비례식 예시</h2>
+<table>
+<tr><th>상황</th><th>비례식</th><th>답</th></tr>
+<tr><td>16:9 화면, 가로 1920px일 때 세로</td><td>16:9 = 1920:x</td><td>1080px</td></tr>
+<tr><td>4:3 사진, 세로 600px일 때 가로</td><td>4:3 = x:600</td><td>800px</td></tr>
+<tr><td>2인분에 밀가루 150g, 5인분이면</td><td>2:150 = 5:x</td><td>375g</td></tr>
+<tr><td>축척 1:50,000 지도에서 3cm</td><td>1:50000 = 3:x</td><td>150,000cm = 1.5km</td></tr>
+<tr><td>휘발유 30L로 420km, 50km 가려면</td><td>420:30 = 50:x</td><td>약 3.57L</td></tr>
+</table>
+
+<h2>비율 약분: 소수도 정수비로</h2>
+<p>비의 모든 항에 같은 수를 곱하거나 나눠도 비율은 같습니다. 그래서 가장 간단한 정수비는 ① 소수가 있으면 소수점 자리만큼 10, 100, 1000을 곱해 모두 정수로 만든 뒤 ② 모든 항의 최대공약수로 나눠 구합니다. 1.5 : 2.25 : 3이면 소수 둘째 자리까지 있으니 100을 곱해 150 : 225 : 300, 최대공약수 75로 나누면 <b>2 : 3 : 4</b>입니다. 1920 : 1080은 최대공약수 120으로 나눠 16 : 9가 됩니다. 이 계산기는 입력한 글자 그대로 자릿수를 세서 정수로 바꾸므로, 컴퓨터 계산에서 흔한 0.1 + 0.2 = 0.30000000000000004 같은 오차가 결과에 끼지 않습니다. 각 항이 전체에서 차지하는 비중(%)도 함께 보여줍니다.</p>
+
+<h2>비율대로 나누기: 합계가 1원도 어긋나지 않게</h2>
+<p>A를 비율의 합으로 나눈 뒤 각자의 몫을 곱하면 됩니다. 120만원을 3:2:1로 나누면 합 6으로 나눈 20만원에 3, 2, 1을 곱해 60만·40만·20만원입니다. 문제는 딱 나눠떨어지지 않을 때입니다. 10만원을 세 명이 똑같이 나누면 33,333.33…원이라, 각자 반올림하면 33,333원 × 3 = 99,999원으로 1원이 사라집니다.</p>
+<p>이 계산기는 먼저 각자의 몫을 단위 아래로 버린 뒤, 모자란 단위만큼 <b>버린 끝수가 큰 사람부터 1단위씩</b> 더 줍니다(끝수가 같으면 앞 사람부터). 그래서 10만원 1:1:1은 33,334 / 33,333 / 33,333원으로 합계가 정확히 10만원이고, 누구의 몫도 정확한 몫과 1단위 넘게 차이 나지 않습니다. 선거 의석 배분에서 쓰는 '최대 잔여법'과 같은 방식입니다. 10원·100원 단위로 고르면 같은 규칙을 그 단위로 적용하고, 총액이 단위로 나눠떨어지지 않으면 남는 자투리를 따로 표시합니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>비율과 퍼센트는 어떻게 다른가요?</h3>
+<p>퍼센트는 전체를 100으로 본 비율입니다. 3:2:1을 퍼센트로 바꾸면 각 항 ÷ 합(6) × 100이라 50% · 33.3% · 16.7%입니다. 2번 계산기 결과에 비중(%)이 함께 나옵니다. 할인율·증감률처럼 '몇 %'를 구하는 계산은 <a href="/percent-calc/">퍼센트 계산기</a>가 더 편합니다.</p>
+<h3>비례식 칸에 0을 넣으면 왜 계산이 안 되나요?</h3>
+<p>모르는 칸을 구할 때 0으로 나누게 되는 경우입니다. 예를 들어 0:4 = 9:x는 0 × x = 36을 만족하는 x가 없습니다. 비의 앞 항이나 뒤 항이 0이면 비례식이 성립하지 않는 경우가 많으니 숫자를 다시 확인해 보세요.</p>
+<h3>동업 수익이나 회비를 지분대로 나눌 때 써도 되나요?</h3>
+<p>네. 지분율(예: 40%, 35%, 25%)을 그대로 40:35:25로 넣으면 됩니다. 단, 세금·수수료를 뺀 뒤 나눌지 먼저 나눈 뒤 뺄지에 따라 결과가 달라지니 약속한 방식대로 총액을 넣으세요. 1원 단위 끝수를 누가 가져갈지 정해 두지 않았다면, 이 계산기처럼 끝수가 큰 사람부터 주는 방식이 가장 공평합니다.</p>
+<h3>화면비나 이미지 크기를 바꿀 때는요?</h3>
+<p>원래 가로:세로를 A:B에, 바꿀 가로나 세로를 C나 D에 넣고 나머지 칸을 비우세요. 1920×1080을 가로 1280으로 줄이면 1920:1080 = 1280:x로 세로 720px입니다. 길이 단위를 바꾸는 계산은 <a href="/unit-convert/">단위 변환기</a>, 넓이를 평으로 바꾸는 계산은 <a href="/pyeong-calc/">평수 계산기</a>를 쓰세요.</p>
+<h3>결과가 소수로 나와요.</h3>
+<p>비례식 답은 나눗셈이라 소수가 나올 수 있습니다. 계산기는 소수 여섯째 자리까지 보여주고 그 아래는 반올림합니다. 사람 수나 개수처럼 정수여야 하는 값이면 3번 '비율대로 나누기'를 쓰면 합계가 맞는 정수로 나눠 줍니다.</p>
+
+<div class="src"><b>기준 (확인일 2026-12-07)</b><br>
+· 비례식의 성질(외항의 곱 = 내항의 곱), 최대공약수 약분은 초·중등 수학 교과 내용이라 해마다 바뀌지 않습니다.<br>
+· 배분 끝수 처리: 최대 잔여법(Hamilton 방식) — 버림 뒤 남은 단위를 끝수가 큰 순으로 1단위씩 배정.<br>
+· 계산 로직은 공개 파일 <a href="ratio.js">ratio.js</a>에 있고, 위 예시값과 무작위 1만 회 합계 일치 검사를 자체검사로 돌린 뒤 배포했습니다.</div>
+</article>
+
+<!-- tool-nav -->
+<nav aria-label="무료 계산기 전체" style="margin:28px 0 0;padding:14px 16px;border-top:1px solid #d0d7de;font-size:.92rem;line-height:1.9"><b>무료 계산기 전체</b><br><a href="/alba-calc/">주휴수당·알바 월급 계산기</a> · <a href="/salary-calc/">연봉 실수령액 계산기</a> · <a href="/severance-calc/">퇴직금 계산기</a> · <a href="/leave-calc/">연차 계산기</a> · <a href="/savings-calc/">예금·적금 이자 계산기</a> · <a href="/pyeong-calc/">평수 계산기</a> · <a href="/percent-calc/">퍼센트 계산기</a> · <a href="/char-count/">글자수 세기</a> · <a href="/age-calc/">만 나이 계산기</a> · <a href="/brokerage-fee/">중개수수료(복비) 계산기</a> · <a href="/acquisition-tax/">취득세 계산기</a> · <a href="/gift-tax/">증여세 계산기</a> · <a href="/elec-calc/">전기요금 계산기</a> · <a href="/date-calc/">날짜·D-day·영업일 계산기</a> · <a href="/lunar-calc/">음력 양력 변환기</a> · <a href="/loan-calc/">대출 이자 계산기</a> · <a href="/installment-calc/">할부 계산기</a> · <a href="/stock-avg/">물타기·평단가 계산기</a> · <a href="/vat-calc/">부가세 계산기</a> · <a href="/discharge-calc/">전역일 계산기</a> · <a href="/bmi-calc/">BMI·비만도 계산기</a> · <a href="/bmr-calc/">기초대사량 계산기</a> · <a href="/ovulation-calc/">배란일·임신 주수 계산기</a> · <a href="/car-tax/">자동차세 계산기</a> · <a href="/yearend-calc/">연말정산 계산기</a> · <a href="/insurance-calc/">4대보험 계산기</a> · <a href="/gpa-calc/">학점 계산기</a> · <a href="/ladder-game/">사다리타기</a> · <a href="/spin-wheel/">돌림판 돌리기</a> · <a href="/draw-lots/">제비뽑기·당첨자 추첨</a> · <a href="/unit-convert/">단위 변환기</a> · <a href="/timer/">타이머·스톱워치</a> · <a href="/qr-code/">QR코드 만들기</a> · <a href="/compound-calc/">복리 계산기</a> · <a href="/">계산기 모음 홈</a></nav>
+<!-- /tool-nav -->
+<footer>
+  이 계산기는 참고용입니다. 계약·정산 금액은 당사자 간 약정을 기준으로 하세요. 입력한 값은 브라우저 안에서만 계산하고 어디에도 저장·전송하지 않습니다.
+</footer>
+</main>
+<img src="https://hits.sh/kyoobaeklee.github.io/ratio-calc.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="ratio.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var f = function (x) { return Number(x.toFixed(6)).toLocaleString('ko-KR', { maximumFractionDigits: 6 }); };
+function row(r) { return '<tr' + (r[2] ? ' class="big"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }
+function put(id, rows) { $(id).innerHTML = rows.map(row).join(''); }
+function one() {
+  var ids = ['a', 'b', 'c', 'd'], v = ids.map(function (k) { var s = $(k).value.trim(); return s === '' ? null : +s; });
+  var x = solve(v[0], v[1], v[2], v[3]), i = v.indexOf(null);
+  if (x === null) return put('out1', [[v.filter(function (z) { return z === null; }).length === 1 ? '0으로 나누게 되어 풀 수 없습니다' : '네 칸 중 모르는 칸 하나만 비워 주세요', '']]);
+  var w = v.slice(); w[i] = x; var L = ['A', 'B', 'C', 'D'][i];
+  var how = i === 0 || i === 3 ? f(w[1]) + ' × ' + f(w[2]) + ' ÷ ' + f(w[3 - i]) : f(w[0]) + ' × ' + f(w[3]) + ' ÷ ' + f(w[3 - i]);
+  put('out1', [[L + ' (빈칸)', f(x), 1], ['비례식', f(w[0]) + ' : ' + f(w[1]) + ' = ' + f(w[2]) + ' : ' + f(w[3])], ['풀이 (외항의 곱 = 내항의 곱)', L + ' = ' + how]]);
+}
+function two() {
+  var p = parse($('r2').value), s = p && simplify(p.text);
+  if (!s) return put('out2', [['0 이상 수를 둘 이상, 쌍점(:)이나 쉼표로 넣어 주세요 (소수는 여섯째 자리까지)', '']]);
+  var S = p.nums.reduce(function (x, y) { return x + y; }, 0);
+  put('out2', [['가장 간단한 정수비', s.join(' : '), 1], ['각 항의 비중', p.nums.map(function (x) { return (x / S * 100).toFixed(1) + '%'; }).join(' · ')], ['1을 기준으로 (첫 항 = 1)', p.nums[0] ? p.nums.map(function (x) { return f(x / p.nums[0]); }).join(' : ') : '첫 항이 0']]);
+}
+function three() {
+  var t = +$('t3').value, u = +$('u3').value, p = parse($('r3').value), w = p && simplify(p.text);
+  if (!(t > 0) || !w || t > 1e15) return put('out3', [['총액(0보다 큰 수)과 비율을 넣어 주세요', '']]);
+  var r = split(t, w, u), rows = r.parts.map(function (x, k) { return [(k + 1) + '번째 (' + p.text[k] + ')', x.toLocaleString('ko-KR')]; });
+  rows.push(['합계', (t - r.rest).toLocaleString('ko-KR'), 1]);
+  if (r.rest) rows.push(['단위로 못 나눈 자투리', f(r.rest)]);
+  put('out3', rows);
+}
+function render() { one(); two(); three(); }
+document.querySelector('main').addEventListener('input', render);
+document.querySelector('main').addEventListener('change', render);
+render();
+</script>
+<p style="text-align:center;font-size:.85rem;color:#666;margin:32px 0 16px"><a href="/about.html">사이트 소개·문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+</body>
+</html>
